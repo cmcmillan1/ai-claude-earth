@@ -68,5 +68,12 @@
     {"key": {"at": -1}},
     {"key": {"batch": 1}},
     {"key": {"actor.name": 1, "at": -1}}
+  ],
+  "erd_claude_sessions": [
+    {"key": {"startedAt": 1}},
+    {"key": {"session": 1, "seq": 1}},
+    {"key": {"topic": 1}},
+    {"key": {"tags": 1}},
+    {"key": {"raw": "text", "feedback": "text"}, "name": "search"}
   ]
 }

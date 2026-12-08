@@ -33,6 +33,7 @@ For now the data lives as flat JSON files in Google Drive: one JSON Lines file (
 | observers, observations | real data (empty for now); carried over untouched by exports |
 | cold_storage | expired observations, moved there by `db/archive.js` |
 | provenance | append-only change history; every export logs inserts, updates and deletes |
+| erd_claude_sessions | the design conversations with Claude, one document per exchange, with timestamps and a `raw` transcript; kept in Drive only, never committed here |
 
 Model documents carry `createdAt`, `updatedAt` and `version`. Re-exporting into the same folder compares against what is there, so unchanged documents keep their timestamps.
 
@@ -40,6 +41,7 @@ Model documents carry `createdAt`, `updatedAt` and `version`. Re-exporting into 
 - `db/indexes.json` lists the agreed indexes.
 - `db/setup.js` creates collections with validators, indexes and roles: `mongosh "mongodb://localhost:27017/erd" db/setup.js`
 - `db/archive.js` runs daily. It copies observations whose `expiresAt` has passed (raw readings get capture + 90 days) into `cold_storage`, confirms the copy, then deletes them and logs each move in provenance. It's used instead of a TTL index, which would delete without archiving.
+- `db/build_sessions.py TRANSCRIPT_DIR OUT.jsonl` rebuilds `erd_claude_sessions` from plain-text transcripts. It keeps any `feedback` and `tags` already in OUT. Exports carry the file over untouched.
 - Load data with `mongoimport --db erd --collection links --file links.jsonl` (once per collection).
 
 Everything sticks to features [FerretDB](https://www.ferretdb.com/) (Apache 2.0, MongoDB protocol on PostgreSQL) also supports, so the project can stay fully open source.

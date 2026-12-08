@@ -45,6 +45,7 @@ const roles = {
   erdApp: [
     ...model.map((c) => ({ resource: { db: dbName, collection: c }, actions: ["find", "insert", "update", "remove", "createIndex"] })),
     { resource: { db: dbName, collection: "provenance" }, actions: ["find", "insert"] },
+    { resource: { db: dbName, collection: "erd_claude_sessions" }, actions: ["find", "insert", "update"] },
   ],
   erdArchiver: [
     { resource: { db: dbName, collection: "observations" }, actions: ["find", "remove"] },

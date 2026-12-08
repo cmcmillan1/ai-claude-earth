@@ -16,7 +16,8 @@ docs, problems = {}, []
 for sf in sorted((here / "json-schema").glob("*.schema.json")):
     name = sf.name.removesuffix(".schema.json")
     schema = json.loads(sf.read_text())
-    lines = (data / f"{name}.jsonl").read_text().splitlines()
+    path = data / f"{name}.jsonl"
+    lines = path.read_text().splitlines() if path.exists() else []
     docs[name] = [json.loads(l) for l in lines if l.strip()]
     for d in docs[name]:
         for err in jsonschema.Draft7Validator(schema).iter_errors(d):

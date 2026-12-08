@@ -100,6 +100,19 @@ schemas = {
     "cold_storage": obj(["_id", "sourceCollection", "archivedAt", "doc"], {
         "_id": S(description="'<sourceCollection>:<original _id>'"), "sourceCollection": S(),
         "archivedAt": DATE, "doc": {"type": "object", "description": "the original document, whole"}}),
+    "erd_claude_sessions": obj(["_id", "seq", "session", "topic", "startedAt", "endedAt", "prompt", "response",
+                                 "messages", "raw", "createdAt", "updatedAt"], {
+        "_id": S(description="id of the exchange's first message"),
+        "seq": NUM, "session": S(description="'<date>-s<n>'; a new session starts after a 25-minute pause"),
+        "topic": S(), "startedAt": DATE, "endedAt": DATE, "durationS": NUM,
+        "prompt": S(description="what Chris said in this exchange"),
+        "response": S(description="what Claude said back"),
+        "messages": arr(obj(["id", "at", "speaker", "channel", "text"], {
+            "id": S(), "at": DATE, "speaker": S(enum=["Chris", "Claude"]),
+            "channel": S(enum=["thread", "project chat"]), "text": S()})),
+        "raw": S(description="the whole exchange as one transcript, '[time] Speaker:' before each message"),
+        "feedback": S(description="Chris's notes on this exchange; kept across rebuilds"),
+        "tags": STRS, "createdAt": DATE, "updatedAt": DATE}),
     "provenance": obj(["_id", "at", "collection", "docId", "op", "actor", "source", "changes"], {
         "_id": S(), "at": DATE, "collection": S(), "docId": S(),
         "op": S(enum=["insert", "update", "delete", "archive", "restore"]),
