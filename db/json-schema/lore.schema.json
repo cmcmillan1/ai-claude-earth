@@ -1,0 +1,61 @@
+{
+  "title": "lore",
+  "type": "object",
+  "required": [
+    "_id",
+    "statement",
+    "origin",
+    "verdict",
+    "today",
+    "links",
+    "createdAt",
+    "updatedAt",
+    "version"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "statement": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "originYear": {
+      "type": "number"
+    },
+    "perceived": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "holds",
+        "refined",
+        "overturned",
+        "debated",
+        "untested"
+      ]
+    },
+    "today": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
+    }
+  },
+  "additionalProperties": false
+}

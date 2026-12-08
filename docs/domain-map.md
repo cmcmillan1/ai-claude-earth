@@ -2,9 +2,9 @@
 
 Erd will make old things new again. It models the Earth as a set of entities that interface with each other inside Erd's project space. Each entity is split into domains, and each domain lists its first sub-domains.
 
-Agreed with Chris on 2026-12-08. Items marked *(speculative)* or *(theoretical)* are open questions or design concepts, not settled science.
+Agreed with Chris on 2026-12-08. This file is the source of truth: the Go package embeds and parses it, so keep the format (`## Entity`, `N. **Domain**: sub, sub`, nested `    - ` items). Items marked *(speculative)* or *(theoretical)* are open questions or design concepts, not settled science.
 
-**Entities:** [Climate](#climate) · [Weather](#weather) · [Geology](#geology) · [Watersheds](#watersheds) · [Oceans](#oceans) · [Atmosphere layers](#atmosphere-layers) · [Ionosphere](#ionosphere) · [Crust](#crust) · [Mantle](#mantle) · [Core](#core) · [Transition zones](#transition-zones) · [Terrain](#terrain) · [Perception](#perception) · [Timespan](#timespan) · [Observer](#observer)
+**Entities:** [Climate](#climate) · [Weather](#weather) · [Geology](#geology) · [Watersheds](#watersheds) · [Oceans](#oceans) · [Atmosphere layers](#atmosphere-layers) · [Ionosphere](#ionosphere) · [Crust](#crust) · [Mantle](#mantle) · [Core](#core) · [Transition zones](#transition-zones) · [Terrain](#terrain) · [Perception](#perception) · [Timespan](#timespan) · [Observer](#observer) · [Cause and effect](#cause-and-effect)
 
 ---
 
@@ -132,11 +132,11 @@ Materials and processes that run through all the solid-Earth entities.
     - Solar and lunar tides and precession stirring the core (possible dynamo driver)
     - Space-weather electromagnetic induction (deeper for slower changes; core largely shielded)
     - Earth's free oscillations, the background "hum", the Slichter mode (unconfirmed)
-    - Penetration-depth spectrum: microwaves (cm–m), ground-penetrating radar (tens of m), ULF/ELF magnetotellurics (hundreds of km), cosmic-ray muons (km), neutrinos (whole Earth; neutrino tomography, geoneutrinos)
+    - **Penetration-depth spectrum**: microwaves (cm–m), ground-penetrating radar (tens of m), ULF/ELF magnetotellurics (hundreds of km), cosmic-ray muons (km), neutrinos (whole Earth; neutrino tomography, geoneutrinos)
     - Coupling of solar oscillations into Earth's interior *(speculative)*
 
 ## Transition zones
-Every boundary where one Erd entity meets another.
+Every boundary where one Erd entity meets another. The shared properties are the generic interface any two entities use to talk to each other.
 
 1. **Mantle transition zone**: 410 and 660 km phase changes, water storage, stalled slabs
 2. **Crust–mantle**: the Moho
@@ -148,7 +148,7 @@ Every boundary where one Erd entity meets another.
 8. **Ice boundaries**: ice–ocean (shelves, grounding lines), ice–bedrock, snow lines, permafrost edges
 9. **Atmosphere–space**: the pauses, Kármán line, ionosphere–magnetosphere coupling
 10. **Ecological transitions**: treelines, biome edges, wetland margins
-11. **Shared properties**: gradients, sharpness, movement over time, fluxes of heat, matter and energy. The generic interface any two entities use to talk to each other.
+11. **Shared properties**: gradients, sharpness, movement over time, fluxes of heat, matter and energy
 
 ## Terrain
 1. **Elevation and shape**: height, slope, aspect, relief, curvature
@@ -189,7 +189,7 @@ Every boundary where one Erd entity meets another.
 10. **Earth's changing clock**: tidal slowing of Earth's spin, leap seconds
 11. **Micro timing and decay**: half-lives from fractions of a second to billions of years, carbon-14 (~5,730 years), atomic transitions defining the second
 12. **Relativity, mass and light**: gravitational time dilation (GPS corrects ~38 µs/day), light travel time (sunlight ~8 min 20 s old)
-13. **Cosmic motion**: orbit around the Sun, the galactic year (~230 million years), the Orion Spur, the Sun's oscillation through the galactic disk; links to ice ages or extinctions *(speculative)*
+13. **Cosmic motion**: orbit around the Sun, the galactic year (~230 million years), the Orion Spur, the Sun's oscillation through the galactic disk, links to ice ages or extinctions *(speculative)*
 
 ## Observer
 *Who* is observing and *from where*.
@@ -203,4 +203,22 @@ Every boundary where one Erd entity meets another.
 7. **Records and provenance**: who recorded what, trust, reviving old observations
 8. **Roles and perspectives**: scientist, farmer, sailor, traveler, traditional knowledge keeper
 9. **The user's viewpoint**: a person's window into Erd, choosing where and when to look
-10. **The grand observer** *(theoretical)*: sees the galaxy, the solar system and Earth as three nested entities. It can pass ("tunnel") only into the adjacent level, never skip a level or jump to a different state. "Tunnel" is metaphorical here, not quantum tunneling in the physics sense. Also usable as Erd's zoom and navigation rule.
+10. **The grand observer** *(theoretical)*:
+    - Sees the galaxy, the solar system and Earth as three nested entities
+    - Passes ("tunnels") only into the adjacent level, never skipping a level or jumping to a different state
+    - "Tunnel" is metaphorical, not quantum tunneling in the physics sense
+    - Doubles as Erd's zoom and navigation rule
+
+## Cause and effect
+What happens when: how a change in one entity sets off changes in others. Added 2026-12-08.
+
+1. **Events**: things that happen with a size, such as rainfall, a lightning strike, an earthquake, a solar storm, an eruption
+2. **Links**: one cause leading to one effect, polarity (same or opposite direction), strength, where the effect lands (entity, domain, quantity)
+3. **Pathways**: the boundary an effect travels through
+4. **Chains and cascades**: links joined end to end, such as rain to runoff to estuary to lower ocean salinity
+5. **Feedback loops**: reinforcing loops, balancing loops
+6. **Thresholds and tipping points**: effects that start only past a level, such as landslides after heavy enough rain
+7. **Timing**: lag before the effect shows, how long it lasts
+8. **Confidence**: established, speculative, theoretical
+9. **Detection**: how an observer would notice the effect
+10. **Historical lineage**: claims made by earlier peoples and earlier science, where each came from, how it was perceived, and whether it holds today (holds, refined, overturned, debated, untested)

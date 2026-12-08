@@ -1,0 +1,41 @@
+{
+  "title": "events",
+  "type": "object",
+  "required": [
+    "_id",
+    "name",
+    "quantity",
+    "change",
+    "createdAt",
+    "updatedAt",
+    "version"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "string"
+    },
+    "change": {
+      "type": "string",
+      "enum": [
+        "up",
+        "down"
+      ]
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
+    }
+  },
+  "additionalProperties": false
+}

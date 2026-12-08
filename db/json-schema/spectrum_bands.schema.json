@@ -1,0 +1,134 @@
+{
+  "title": "spectrum_bands",
+  "type": "object",
+  "required": [
+    "_id",
+    "name",
+    "spectrum",
+    "frequencyHz",
+    "periodS",
+    "uses",
+    "entities",
+    "status",
+    "createdAt",
+    "updatedAt",
+    "version"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "spectrum": {
+      "type": "string",
+      "enum": [
+        "electromagnetic",
+        "acoustic",
+        "seismic"
+      ]
+    },
+    "parent": {
+      "type": "string"
+    },
+    "frequencyHz": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "wavelengthM": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "energyEV": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "periodS": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "penetration": {
+      "type": "string"
+    },
+    "uses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "established",
+        "speculative",
+        "theoretical",
+        "overturned"
+      ]
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
+    }
+  },
+  "additionalProperties": false
+}

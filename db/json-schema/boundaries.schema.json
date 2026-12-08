@@ -1,0 +1,129 @@
+{
+  "title": "boundaries",
+  "type": "object",
+  "required": [
+    "_id",
+    "name",
+    "kind",
+    "a",
+    "b",
+    "moves",
+    "gradients",
+    "fluxes",
+    "createdAt",
+    "updatedAt",
+    "version"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "physical",
+        "coupling"
+      ]
+    },
+    "a": {
+      "type": "object",
+      "required": [
+        "entity"
+      ],
+      "properties": {
+        "entity": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "b": {
+      "type": "object",
+      "required": [
+        "entity"
+      ],
+      "properties": {
+        "entity": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "zone": {
+      "type": "string"
+    },
+    "sharpness": {
+      "type": "string",
+      "enum": [
+        "sharp",
+        "gradual"
+      ]
+    },
+    "moves": {
+      "type": "boolean"
+    },
+    "gradients": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fluxes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "direction"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "heat",
+              "water",
+              "matter",
+              "gas",
+              "momentum",
+              "charge",
+              "magnetic",
+              "radiation",
+              "information"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "a-to-b",
+              "b-to-a",
+              "both"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
+    }
+  },
+  "additionalProperties": false
+}

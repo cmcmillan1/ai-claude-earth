@@ -1,0 +1,95 @@
+{
+  "title": "observations",
+  "type": "object",
+  "required": [
+    "_id",
+    "quantity",
+    "status",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "string",
+      "description": "quantities._id"
+    },
+    "observer": {
+      "type": "string",
+      "description": "observers._id"
+    },
+    "observedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "yearsBP": {
+      "type": "number",
+      "description": "years before 1950, for deep time"
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "Point"
+          ]
+        },
+        "coordinates": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[longitude, latitude]"
+        }
+      },
+      "additionalProperties": false
+    },
+    "altitudeM": {
+      "type": "number",
+      "description": "metres; negative for depth"
+    },
+    "value": {
+      "type": "number"
+    },
+    "valueText": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "description": "units._id"
+    },
+    "uncertainty": {
+      "type": "number"
+    },
+    "source": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "established",
+        "speculative",
+        "theoretical",
+        "overturned"
+      ]
+    },
+    "expiresAt": {
+      "description": "when the archiver moves this to cold_storage; absent = keep forever"
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    }
+  },
+  "additionalProperties": false
+}

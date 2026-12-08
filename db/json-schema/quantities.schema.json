@@ -1,0 +1,42 @@
+{
+  "title": "quantities",
+  "type": "object",
+  "required": [
+    "_id",
+    "entity",
+    "domain",
+    "name",
+    "unit",
+    "createdAt",
+    "updatedAt",
+    "version"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "entity": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "description": "units._id"
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
+    }
+  },
+  "additionalProperties": false
+}

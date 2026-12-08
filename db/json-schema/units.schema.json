@@ -1,0 +1,96 @@
+{
+  "title": "units",
+  "type": "object",
+  "required": [
+    "_id",
+    "symbol",
+    "name",
+    "kind",
+    "system",
+    "siUnit",
+    "scale",
+    "entities",
+    "aliases",
+    "createdAt",
+    "updatedAt",
+    "version"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "symbol": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "system": {
+      "type": "string",
+      "enum": [
+        "si-base",
+        "si-derived",
+        "si-prefixed",
+        "accepted",
+        "cgs",
+        "imperial",
+        "domain"
+      ]
+    },
+    "siUnit": {
+      "type": "string"
+    },
+    "toSI": {
+      "type": "object",
+      "required": [
+        "factor"
+      ],
+      "properties": {
+        "factor": {
+          "type": "number"
+        },
+        "offset": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "scale": {
+      "type": "string",
+      "enum": [
+        "linear",
+        "log10",
+        "log2",
+        "ordinal"
+      ]
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "note": {
+      "type": "string"
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
+    }
+  },
+  "additionalProperties": false
+}
