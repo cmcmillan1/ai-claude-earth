@@ -1,0 +1,111 @@
+{
+  "title": "erd_claude_sessions",
+  "type": "object",
+  "required": [
+    "_id",
+    "seq",
+    "session",
+    "topic",
+    "startedAt",
+    "endedAt",
+    "prompt",
+    "response",
+    "messages",
+    "raw",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "id of the exchange's first message"
+    },
+    "seq": {
+      "type": "number"
+    },
+    "session": {
+      "type": "string",
+      "description": "'<date>-s<n>'; a new session starts after a 25-minute pause"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "startedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "endedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "durationS": {
+      "type": "number"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "what Chris said in this exchange"
+    },
+    "response": {
+      "type": "string",
+      "description": "what Claude said back"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "speaker",
+          "channel",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+          },
+          "speaker": {
+            "type": "string",
+            "enum": [
+              "Chris",
+              "Claude"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "thread",
+              "project chat"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "raw": {
+      "type": "string",
+      "description": "the whole exchange as one transcript, '[time] Speaker:' before each message"
+    },
+    "feedback": {
+      "type": "string",
+      "description": "Chris's notes on this exchange; kept across rebuilds"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    }
+  },
+  "additionalProperties": false
+}

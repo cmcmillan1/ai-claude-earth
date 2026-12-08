@@ -143,7 +143,7 @@ var ModelCollections = []string{
 }
 
 // DataCollections hold real data. Exports carry them over untouched.
-var DataCollections = []string{"observers", "observations", "cold_storage"}
+var DataCollections = []string{"observers", "observations", "cold_storage", "erd_claude_sessions"}
 
 // CollectionNames lists every collection, ending with provenance.
 var CollectionNames = append(append(append([]string{}, ModelCollections...), DataCollections...), "provenance")
