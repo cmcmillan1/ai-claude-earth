@@ -1,0 +1,65 @@
+{
+  "title": "observations",
+  "type": "object",
+  "required": [
+    "_id",
+    "quantity",
+    "observedAt",
+    "status"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "string"
+    },
+    "observer": {
+      "type": "string"
+    },
+    "observedAt": {
+      "type": "string",
+      "description": "ISO 8601; deep-time dates may use text such as '66 Ma BP'"
+    },
+    "location": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "altitudeM": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "value": {
+      "type": "number"
+    },
+    "valueText": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "uncertainty": {
+      "type": "number"
+    },
+    "source": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "established",
+        "speculative",
+        "theoretical"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

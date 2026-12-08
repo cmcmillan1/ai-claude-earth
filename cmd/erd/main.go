@@ -10,7 +10,10 @@
 //	                  geologic; default years)
 //	erd loops         feedback loops and whether they reinforce or balance
 //	erd lineage       historical cause-and-effect claims and how they hold today
-//	erd export DIR    write every database table as a CSV flat file into DIR
+//	erd export DIR    write every collection as a JSON Lines file into DIR
+//	                  (loads into MongoDB, CouchDB, PostgreSQL jsonb, DuckDB...)
+//	erd export-csv DIR
+//	                  write every SQL table in db/schema.sql as a CSV file
 package main
 
 import (
@@ -94,6 +97,14 @@ func main() {
 			fmt.Printf("%q\n  from: %s\n  today: %s: %s\n\n", c.Statement, c.Origin, c.Verdict, c.Today)
 		}
 	case args[0] == "export" && len(args) == 2:
+		if err := m.ExportJSON(args[1]); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		for _, c := range m.Collections() {
+			fmt.Printf("%-20s %4d documents\n", c.Name+".jsonl", len(c.Docs))
+		}
+	case args[0] == "export-csv" && len(args) == 2:
 		if err := m.ExportCSV(args[1]); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
@@ -102,7 +113,7 @@ func main() {
 			fmt.Printf("%-20s %4d rows\n", t.Name+".csv", len(t.Rows))
 		}
 	default:
-		fmt.Fprintln(os.Stderr, "usage: erd [json | path FROM TO | events | trace EVENT [HORIZON] | loops | lineage | export DIR]")
+		fmt.Fprintln(os.Stderr, "usage: erd [json | path FROM TO | events | trace EVENT [HORIZON] | loops | lineage | export DIR | export-csv DIR]")
 		os.Exit(2)
 	}
 }

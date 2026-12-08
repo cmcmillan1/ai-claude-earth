@@ -1,0 +1,28 @@
+{
+  "title": "scales",
+  "type": "object",
+  "required": [
+    "_id",
+    "name",
+    "position",
+    "tunnelsTo"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "position": {
+      "type": "number"
+    },
+    "tunnelsTo": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

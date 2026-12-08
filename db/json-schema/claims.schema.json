@@ -1,0 +1,46 @@
+{
+  "title": "claims",
+  "type": "object",
+  "required": [
+    "_id",
+    "statement",
+    "origin",
+    "verdict",
+    "today",
+    "links"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "statement": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "perceived": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "holds",
+        "refined",
+        "overturned",
+        "debated",
+        "untested"
+      ]
+    },
+    "today": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

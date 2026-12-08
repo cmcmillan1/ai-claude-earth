@@ -1,0 +1,76 @@
+{
+  "title": "links",
+  "type": "object",
+  "required": [
+    "_id",
+    "cause",
+    "effect",
+    "polarity",
+    "strength",
+    "timescale",
+    "status"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "cause": {
+      "type": "string"
+    },
+    "effect": {
+      "type": "string"
+    },
+    "polarity": {
+      "type": "string",
+      "enum": [
+        "same",
+        "opposite"
+      ]
+    },
+    "strength": {
+      "type": "string",
+      "enum": [
+        "weak",
+        "moderate",
+        "strong"
+      ]
+    },
+    "timescale": {
+      "type": "string",
+      "enum": [
+        "instant",
+        "days",
+        "years",
+        "centuries",
+        "geologic"
+      ]
+    },
+    "via": {
+      "type": "string"
+    },
+    "threshold": {
+      "type": "string"
+    },
+    "lag": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "established",
+        "speculative",
+        "theoretical"
+      ]
+    },
+    "detection": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,35 @@
+{
+  "title": "loops",
+  "type": "object",
+  "required": [
+    "_id",
+    "name",
+    "kind",
+    "links"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "reinforcing",
+        "balancing"
+      ]
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

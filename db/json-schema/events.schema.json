@@ -1,0 +1,29 @@
+{
+  "title": "events",
+  "type": "object",
+  "required": [
+    "_id",
+    "name",
+    "quantity",
+    "change"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "string"
+    },
+    "change": {
+      "type": "string",
+      "enum": [
+        "up",
+        "down"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

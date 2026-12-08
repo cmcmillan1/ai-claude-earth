@@ -1,0 +1,25 @@
+{
+  "title": "quantities",
+  "type": "object",
+  "required": [
+    "_id",
+    "entity",
+    "domain",
+    "name"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "entity": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
