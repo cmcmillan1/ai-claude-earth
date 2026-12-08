@@ -20,6 +20,7 @@ func TestCatalogHasAllAgreedEntities(t *testing.T) {
 		"climate": 7, "weather": 7, "geology": 9, "watersheds": 9, "oceans": 10,
 		"atmosphere-layers": 12, "ionosphere": 9, "crust": 11, "mantle": 12, "core": 10,
 		"transition-zones": 11, "terrain": 10, "perception": 9, "timespan": 13, "observer": 10,
+		"cause-and-effect": 10,
 	}
 	if got := len(m.Catalog.Entities); got != len(want) {
 		t.Fatalf("got %d entities, want %d", got, len(want))
@@ -122,7 +123,7 @@ func TestBoundariesValidate(t *testing.T) {
 func TestEveryEarthEntityIsConnected(t *testing.T) {
 	m := mustLoad(t)
 	for _, e := range m.Catalog.Entities {
-		if e.ID == "transition-zones" { // the boundaries themselves
+		if e.ID == "transition-zones" || e.ID == "cause-and-effect" { // describe links, not places
 			continue
 		}
 		if _, err := m.Path("core", e.ID); err != nil {

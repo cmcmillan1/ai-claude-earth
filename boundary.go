@@ -97,6 +97,7 @@ func (b Boundary) Touches(id string) bool {
 type Model struct {
 	Catalog    *Catalog   `json:"catalog"`
 	Boundaries []Boundary `json:"boundaries"`
+	Causality  Causality  `json:"causality"`
 }
 
 // Load parses the embedded domain map and attaches the default boundaries.
@@ -105,15 +106,15 @@ func Load() (*Model, error) {
 	if err != nil {
 		return nil, err
 	}
-	m := &Model{Catalog: c, Boundaries: DefaultBoundaries()}
+	m := &Model{Catalog: c, Boundaries: DefaultBoundaries(), Causality: DefaultCausality()}
 	if err := m.Validate(); err != nil {
 		return nil, err
 	}
 	return m, nil
 }
 
-// Validate checks that every boundary points at entities, domains and
-// transition zones that exist in the catalog.
+// Validate checks that every boundary, link, event, loop and claim points at
+// things that exist in the catalog.
 func (m *Model) Validate() error {
 	zones, ok := m.Catalog.Entity("transition-zones")
 	if !ok {
@@ -145,7 +146,7 @@ func (m *Model) Validate() error {
 			return fmt.Errorf("boundary %q: unknown kind %q", b.ID, b.Kind)
 		}
 	}
-	return nil
+	return m.validateCausality()
 }
 
 // BoundariesOf returns every boundary touching the entity.

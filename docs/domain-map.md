@@ -4,7 +4,7 @@ Erd will make old things new again. It models the Earth as a set of entities tha
 
 Agreed with Chris on 2026-12-08. This file is the source of truth: the Go package embeds and parses it, so keep the format (`## Entity`, `N. **Domain**: sub, sub`, nested `    - ` items). Items marked *(speculative)* or *(theoretical)* are open questions or design concepts, not settled science.
 
-**Entities:** [Climate](#climate) · [Weather](#weather) · [Geology](#geology) · [Watersheds](#watersheds) · [Oceans](#oceans) · [Atmosphere layers](#atmosphere-layers) · [Ionosphere](#ionosphere) · [Crust](#crust) · [Mantle](#mantle) · [Core](#core) · [Transition zones](#transition-zones) · [Terrain](#terrain) · [Perception](#perception) · [Timespan](#timespan) · [Observer](#observer)
+**Entities:** [Climate](#climate) · [Weather](#weather) · [Geology](#geology) · [Watersheds](#watersheds) · [Oceans](#oceans) · [Atmosphere layers](#atmosphere-layers) · [Ionosphere](#ionosphere) · [Crust](#crust) · [Mantle](#mantle) · [Core](#core) · [Transition zones](#transition-zones) · [Terrain](#terrain) · [Perception](#perception) · [Timespan](#timespan) · [Observer](#observer) · [Cause and effect](#cause-and-effect)
 
 ---
 
@@ -208,3 +208,17 @@ Every boundary where one Erd entity meets another. The shared properties are the
     - Passes ("tunnels") only into the adjacent level, never skipping a level or jumping to a different state
     - "Tunnel" is metaphorical, not quantum tunneling in the physics sense
     - Doubles as Erd's zoom and navigation rule
+
+## Cause and effect
+What happens when: how a change in one entity sets off changes in others. Added 2026-12-08.
+
+1. **Events**: things that happen with a size, such as rainfall, a lightning strike, an earthquake, a solar storm, an eruption
+2. **Links**: one cause leading to one effect, polarity (same or opposite direction), strength, where the effect lands (entity, domain, quantity)
+3. **Pathways**: the boundary an effect travels through
+4. **Chains and cascades**: links joined end to end, such as rain to runoff to estuary to lower ocean salinity
+5. **Feedback loops**: reinforcing loops, balancing loops
+6. **Thresholds and tipping points**: effects that start only past a level, such as landslides after heavy enough rain
+7. **Timing**: lag before the effect shows, how long it lasts
+8. **Confidence**: established, speculative, theoretical
+9. **Detection**: how an observer would notice the effect
+10. **Historical lineage**: claims made by earlier peoples and earlier science, where each came from, how it was perceived, and whether it holds today (holds, refined, overturned, debated, untested)
