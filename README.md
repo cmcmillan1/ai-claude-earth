@@ -18,4 +18,10 @@ go run ./cmd/erd trace ice-melt centuries
 go run ./cmd/erd loops             # feedback loops, reinforcing or balancing
 go run ./cmd/erd lineage           # historical claims and today's verdicts
 go run ./cmd/erd json              # full model as JSON, for a React client
+go run ./cmd/erd export DIR        # every database table as a CSV flat file
+python3 db/verify.py DIR           # load schema + CSVs into SQLite and check keys
 ```
+
+## Database
+
+`db/schema.sql` defines the tables. For now the data lives as flat CSV files, one per table, exported from the model with `erd export` and kept in Google Drive. When a real database is set up, `schema.sql` creates the tables and the CSVs load straight in.

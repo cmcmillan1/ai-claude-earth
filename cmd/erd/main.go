@@ -10,6 +10,7 @@
 //	                  geologic; default years)
 //	erd loops         feedback loops and whether they reinforce or balance
 //	erd lineage       historical cause-and-effect claims and how they hold today
+//	erd export DIR    write every database table as a CSV flat file into DIR
 package main
 
 import (
@@ -92,8 +93,16 @@ func main() {
 		for _, c := range m.Causality.Claims {
 			fmt.Printf("%q\n  from: %s\n  today: %s: %s\n\n", c.Statement, c.Origin, c.Verdict, c.Today)
 		}
+	case args[0] == "export" && len(args) == 2:
+		if err := m.ExportCSV(args[1]); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		for _, t := range m.Tables() {
+			fmt.Printf("%-20s %4d rows\n", t.Name+".csv", len(t.Rows))
+		}
 	default:
-		fmt.Fprintln(os.Stderr, "usage: erd [json | path FROM TO | events | trace EVENT [HORIZON] | loops | lineage]")
+		fmt.Fprintln(os.Stderr, "usage: erd [json | path FROM TO | events | trace EVENT [HORIZON] | loops | lineage | export DIR]")
 		os.Exit(2)
 	}
 }
