@@ -1,5 +1,5 @@
 {
-  "title": "claims",
+  "title": "lore",
   "type": "object",
   "required": [
     "_id",
@@ -7,7 +7,10 @@
     "origin",
     "verdict",
     "today",
-    "links"
+    "links",
+    "createdAt",
+    "updatedAt",
+    "version"
   ],
   "properties": {
     "_id": {
@@ -18,6 +21,9 @@
     },
     "origin": {
       "type": "string"
+    },
+    "originYear": {
+      "type": "number"
     },
     "perceived": {
       "type": "string"
@@ -40,6 +46,15 @@
       "items": {
         "type": "string"
       }
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
     }
   },
   "additionalProperties": false

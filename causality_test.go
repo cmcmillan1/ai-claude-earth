@@ -92,7 +92,7 @@ func TestCausalityValidation(t *testing.T) {
 		"far boundary":      func(c *Causality) { c.Links[0].Via = "moho" },
 		"bad polarity":      func(c *Causality) { c.Links[0].Polarity = "sideways" },
 		"broken loop":       func(c *Causality) { c.Loops[0].Links = []string{"rain-runoff", "erosion-sediment"} },
-		"claim bad link":    func(c *Causality) { c.Claims[0].Links = []string{"nope"} },
+		"lore bad link":     func(c *Causality) { c.Lore[0].Links = []string{"nope"} },
 		"duplicate link":    func(c *Causality) { c.Links = append(c.Links, c.Links[0]) },
 	}
 	for name, mutate := range cases {
@@ -107,13 +107,13 @@ func TestCausalityValidation(t *testing.T) {
 
 func TestLineageHasVerdicts(t *testing.T) {
 	m := mustLoad(t)
-	valid := map[Verdict]bool{Holds: true, Refined: true, Overturned: true, Debated: true, Untested: true}
-	if len(m.Causality.Claims) == 0 {
-		t.Fatal("no lineage claims")
+	valid := map[Verdict]bool{Holds: true, Refined: true, Disproven: true, Debated: true, Untested: true}
+	if len(m.Causality.Lore) == 0 {
+		t.Fatal("no lore")
 	}
-	for _, c := range m.Causality.Claims {
+	for _, c := range m.Causality.Lore {
 		if !valid[c.Verdict] || c.Origin == "" || c.Today == "" {
-			t.Errorf("claim %s incomplete: %+v", c.ID, c)
+			t.Errorf("lore %s incomplete: %+v", c.ID, c)
 		}
 	}
 }

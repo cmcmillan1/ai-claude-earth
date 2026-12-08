@@ -4,38 +4,57 @@
   "required": [
     "_id",
     "quantity",
-    "observedAt",
-    "status"
+    "status",
+    "createdAt",
+    "updatedAt"
   ],
   "properties": {
     "_id": {
       "type": "string"
     },
     "quantity": {
-      "type": "string"
+      "type": "string",
+      "description": "quantities._id"
     },
     "observer": {
-      "type": "string"
+      "type": "string",
+      "description": "observers._id"
     },
     "observedAt": {
-      "type": "string",
-      "description": "ISO 8601; deep-time dates may use text such as '66 Ma BP'"
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "yearsBP": {
+      "type": "number",
+      "description": "years before 1950, for deep time"
     },
     "location": {
       "type": "object",
-      "required": [],
+      "required": [
+        "type",
+        "coordinates"
+      ],
       "properties": {
-        "latitude": {
-          "type": "number"
+        "type": {
+          "type": "string",
+          "enum": [
+            "Point"
+          ]
         },
-        "longitude": {
-          "type": "number"
-        },
-        "altitudeM": {
-          "type": "number"
+        "coordinates": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[longitude, latitude]"
         }
       },
       "additionalProperties": false
+    },
+    "altitudeM": {
+      "type": "number",
+      "description": "metres; negative for depth"
     },
     "value": {
       "type": "number"
@@ -44,7 +63,8 @@
       "type": "string"
     },
     "unit": {
-      "type": "string"
+      "type": "string",
+      "description": "units._id"
     },
     "uncertainty": {
       "type": "number"
@@ -57,8 +77,18 @@
       "enum": [
         "established",
         "speculative",
-        "theoretical"
+        "theoretical",
+        "overturned"
       ]
+    },
+    "expiresAt": {
+      "description": "when the archiver moves this to cold_storage; absent = keep forever"
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
     }
   },
   "additionalProperties": false

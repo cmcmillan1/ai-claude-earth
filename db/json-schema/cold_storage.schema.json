@@ -1,0 +1,27 @@
+{
+  "title": "cold_storage",
+  "type": "object",
+  "required": [
+    "_id",
+    "sourceCollection",
+    "archivedAt",
+    "doc"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "'<sourceCollection>:<original _id>'"
+    },
+    "sourceCollection": {
+      "type": "string"
+    },
+    "archivedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "doc": {
+      "type": "object",
+      "description": "the original document, whole"
+    }
+  },
+  "additionalProperties": false
+}

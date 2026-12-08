@@ -5,7 +5,10 @@
     "_id",
     "name",
     "quantity",
-    "change"
+    "change",
+    "createdAt",
+    "updatedAt",
+    "version"
   ],
   "properties": {
     "_id": {
@@ -23,6 +26,15 @@
         "up",
         "down"
       ]
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
     }
   },
   "additionalProperties": false

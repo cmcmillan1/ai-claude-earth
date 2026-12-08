@@ -113,7 +113,7 @@ func Load() (*Model, error) {
 	return m, nil
 }
 
-// Validate checks that every boundary, link, event, loop and claim points at
+// Validate checks that every boundary, link, event, loop and lore entry points at
 // things that exist in the catalog.
 func (m *Model) Validate() error {
 	zones, ok := m.Catalog.Entity("transition-zones")
@@ -146,7 +146,13 @@ func (m *Model) Validate() error {
 			return fmt.Errorf("boundary %q: unknown kind %q", b.ID, b.Kind)
 		}
 	}
-	return m.validateCausality()
+	if err := m.validateCausality(); err != nil {
+		return err
+	}
+	if err := ValidateUnits(DefaultUnits(), m.Catalog); err != nil {
+		return err
+	}
+	return ValidateSpectrum(DefaultSpectrum(), m.Catalog)
 }
 
 // BoundariesOf returns every boundary touching the entity.

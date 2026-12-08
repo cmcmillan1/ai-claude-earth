@@ -9,17 +9,18 @@
 //	                  links up to HORIZON (instant, days, years, centuries,
 //	                  geologic; default years)
 //	erd loops         feedback loops and whether they reinforce or balance
-//	erd lineage       historical cause-and-effect claims and how they hold today
-//	erd export DIR    write every collection as a JSON Lines file into DIR
-//	                  (loads into MongoDB, CouchDB, PostgreSQL jsonb, DuckDB...)
-//	erd export-csv DIR
-//	                  write every SQL table in db/schema.sql as a CSV file
+//	erd lore          historical cause-and-effect beliefs and how they hold today
+//	erd export DIR [SOURCE]
+//	                  write every collection as a JSON Lines file into DIR,
+//	                  recording what changed since the last export in
+//	                  provenance.jsonl; SOURCE defaults to the git commit
 package main
 
 import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"strings"
 
 	erd "github.com/cmcmillan1/ai-claude-earth"
@@ -92,28 +93,37 @@ func main() {
 		for _, l := range m.Causality.Loops {
 			fmt.Printf("%s: %s\n  %s\n", l.Name, m.Causality.Kind(l), l.Note)
 		}
-	case args[0] == "lineage":
-		for _, c := range m.Causality.Claims {
+	case args[0] == "lore" || args[0] == "lineage":
+		for _, c := range m.Causality.Lore {
 			fmt.Printf("%q\n  from: %s\n  today: %s: %s\n\n", c.Statement, c.Origin, c.Verdict, c.Today)
 		}
-	case args[0] == "export" && len(args) == 2:
-		if err := m.ExportJSON(args[1]); err != nil {
+	case args[0] == "export" && (len(args) == 2 || len(args) == 3):
+		src := gitSource()
+		if len(args) == 3 {
+			src = args[2]
+		}
+		st, err := m.ExportJSON(args[1], erd.ExportOptions{Source: src})
+		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
-		for _, c := range m.Collections() {
-			fmt.Printf("%-20s %4d documents\n", c.Name+".jsonl", len(c.Docs))
-		}
-	case args[0] == "export-csv" && len(args) == 2:
-		if err := m.ExportCSV(args[1]); err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
-		}
-		for _, t := range m.Tables() {
-			fmt.Printf("%-20s %4d rows\n", t.Name+".csv", len(t.Rows))
-		}
+		fmt.Printf("batch %s from %s: %d inserted, %d updated, %d deleted, %d unchanged\n",
+			st.Batch, src, st.Inserted, st.Updated, st.Deleted, st.Unchanged)
 	default:
-		fmt.Fprintln(os.Stderr, "usage: erd [json | path FROM TO | events | trace EVENT [HORIZON] | loops | lineage | export DIR | export-csv DIR]")
+		fmt.Fprintln(os.Stderr, "usage: erd [json | path FROM TO | events | trace EVENT [HORIZON] | loops | lore | export DIR [SOURCE]]")
 		os.Exit(2)
 	}
+}
+
+// gitSource names the current git commit, marking uncommitted changes.
+func gitSource() string {
+	out, err := exec.Command("git", "rev-parse", "--short", "HEAD").Output()
+	if err != nil {
+		return "unknown"
+	}
+	src := "git:" + strings.TrimSpace(string(out))
+	if dirty, _ := exec.Command("git", "status", "--porcelain").Output(); len(dirty) > 0 {
+		src += "+uncommitted"
+	}
+	return src
 }

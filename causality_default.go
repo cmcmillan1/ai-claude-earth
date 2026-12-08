@@ -34,9 +34,42 @@ var (
 )
 
 // DefaultCausality is Erd's starter set of cause-and-effect links, events,
-// feedback loops and historical claims.
+// feedback loops and lore.
 func DefaultCausality() Causality {
 	return Causality{
+		// Standard unit for each quantity. Earthquake shaking is peak ground
+		// acceleration; geomagnetic storms use the Dst index in nT; aurora
+		// extent is the lowest latitude reached.
+		Units: map[string]string{
+			QuantityKey(qRain):        "mm",
+			QuantityKey(qSurfTemp):    "degC",
+			QuantityKey(qRunoff):      "m3-per-s",
+			QuantityKey(qSediment):    "mg-per-L",
+			QuantityKey(qErosion):     "t-per-ha-yr",
+			QuantityKey(qLandslides):  "count",
+			QuantityKey(qGroundQ):     "C",
+			QuantityKey(qWildfire):    "ha",
+			QuantityKey(qOceanSal):    "psu",
+			QuantityKey(qCoastSed):    "m3",
+			QuantityKey(qTsunami):     "m",
+			QuantityKey(qSeaLevel):    "mm",
+			QuantityKey(qLightning):   "flashes-per-km2-yr",
+			QuantityKey(qNOx):         "ppb",
+			QuantityKey(qSprites):     "count",
+			QuantityKey(qIonoDisturb): "tecu",
+			QuantityKey(qGeoStorm):    "nT",
+			QuantityKey(qRadioErr):    "m",
+			QuantityKey(qAurora):      "deg",
+			QuantityKey(qGroundCurr):  "A",
+			QuantityKey(qIceExtent):   "km2",
+			QuantityKey(qQuake):       "g0",
+			QuantityKey(qEruption):    "vei",
+			QuantityKey(qFulgurite):   "count",
+			QuantityKey(qWeathering):  "t-per-km2-yr",
+			QuantityKey(qAerosols):    "one",
+			QuantityKey(qAlbedo):      "one",
+			QuantityKey(qCO2):         "ppm",
+		},
 		Events: []Event{
 			{"rainfall", "Heavy rainfall", qRain, Up},
 			{"lightning-strike", "Lightning strike", qLightning, Up},
@@ -142,8 +175,8 @@ func DefaultCausality() Causality {
 				Links: []string{"temperature-rain", "rain-weathering", "weathering-co2", "co2-temperature"},
 				Note:  "warmth brings rain, rain weathers rock, weathering pulls CO2 down, Earth cools. Works over hundreds of thousands of years."},
 		},
-		Claims: []Claim{
-			{ID: "red-sky", Statement: "Red sky at night, sailor's delight; red sky in morning, sailor's warning",
+		Lore: []Lore{
+			{ID: "red-sky", OriginYear: 80, Statement: "Red sky at night, sailor's delight; red sky in morning, sailor's warning",
 				Origin: "sailors' and shepherds' lore, recorded in Matthew 16:2–3", Perceived: "watching the sky at sunrise and sunset",
 				Verdict: Holds, Today: "works in mid-latitudes where weather moves west to east: an evening red sky means clear, dry air to the west"},
 			{ID: "ring-around-moon", Statement: "Ring around the moon means rain soon",
@@ -151,25 +184,25 @@ func DefaultCausality() Causality {
 				Verdict: Refined, Today: "the halo comes from high cirrostratus ice clouds that often run ahead of a warm front, so rain within a day or two is likely but not certain"},
 			{ID: "lightning-twice", Statement: "Lightning never strikes the same place twice",
 				Origin: "popular saying, 19th century", Perceived: "rarity of strikes seen by one person",
-				Verdict: Overturned, Today: "tall points get hit again and again; the Empire State Building takes about 20 strikes a year",
+				Verdict: Disproven, Today: "tall points get hit again and again; the Empire State Building takes about 20 strikes a year",
 				Links: []string{"lightning-ground-charge"}},
-			{ID: "volcano-cooling", Statement: "Volcanic eruptions cool the climate",
+			{ID: "volcano-cooling", OriginYear: 1784, Statement: "Volcanic eruptions cool the climate",
 				Origin: "Benjamin Franklin, 1784, after the Laki eruption and a hard winter", Perceived: "a dry fog and a dim sun over Europe",
 				Verdict: Holds, Today: "confirmed by Tambora (1815, the Year Without a Summer) and Pinatubo (1991, about 0.5 °C cooling)",
 				Links: []string{"eruption-aerosols", "aerosols-temperature"}},
-			{ID: "continental-drift", Statement: "The continents move",
+			{ID: "continental-drift", OriginYear: 1912, Statement: "The continents move",
 				Origin: "Alfred Wegener, 1912", Perceived: "matching coastlines, fossils and rocks across oceans",
 				Verdict: Refined, Today: "rejected for decades, then confirmed by seafloor spreading in the 1960s and reborn as plate tectonics"},
-			{ID: "animals-sense-quakes", Statement: "Animals sense earthquakes before they strike",
+			{ID: "animals-sense-quakes", OriginYear: -373, Statement: "Animals sense earthquakes before they strike",
 				Origin: "ancient Greece, reported before the destruction of Helike in 373 BC", Perceived: "animals fleeing or acting strangely beforehand",
 				Verdict: Debated, Today: "animals can react to the first fast waves seconds before the shaking; warnings days ahead have never been shown reliably"},
-			{ID: "rain-follows-plow", Statement: "Rain follows the plow",
+			{ID: "rain-follows-plow", OriginYear: 1881, Statement: "Rain follows the plow",
 				Origin: "Great Plains settlers and promoters, 1870s–1880s", Perceived: "a run of wet years as farms spread west",
-				Verdict: Overturned, Today: "the wet years were natural variability; the droughts returned and the 1930s Dust Bowl followed",
+				Verdict: Disproven, Today: "the wet years were natural variability; the droughts returned and the 1930s Dust Bowl followed",
 				Links: []string{"rain-erosion"}},
-			{ID: "earthquake-weather", Statement: "Hot, still weather brings earthquakes",
+			{ID: "earthquake-weather", OriginYear: -350, Statement: "Hot, still weather brings earthquakes",
 				Origin: "Aristotle, about 350 BC, who thought winds trapped in caverns caused quakes", Perceived: "quakes remembered on calm, hot days",
-				Verdict: Overturned, Today: "earthquakes start kilometers down and show no link to the weather above"},
+				Verdict: Disproven, Today: "earthquakes start kilometers down and show no link to the weather above"},
 		},
 	}
 }

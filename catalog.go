@@ -24,6 +24,9 @@ const (
 	Established Status = "established"
 	Speculative Status = "speculative"
 	Theoretical Status = "theoretical"
+	// Overturned marks a link or item shown to be wrong. It is kept, not
+	// deleted, with the reason recorded in provenance.
+	Overturned Status = "overturned"
 )
 
 // SubDomain is one topic inside a domain. It may hold finer items of its own.

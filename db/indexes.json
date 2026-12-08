@@ -1,0 +1,72 @@
+{
+  "_comment": "Indexes agreed with Chris on 2026-12-08. _id is indexed automatically. Keys use MongoDB syntax (1 ascending, -1 descending, \"text\", \"2dsphere\"); db/setup.js creates them. No collection uses a TTL index: expired observations are moved to cold_storage by db/archive.js instead.",
+  "entities": [
+    {"key": {"domains.id": 1}, "unique": true},
+    {"key": {"domains.subDomains.id": 1}},
+    {"key": {"name": "text", "domains.name": "text", "domains.subDomains.name": "text"}, "name": "search"}
+  ],
+  "boundaries": [
+    {"key": {"a.entity": 1}},
+    {"key": {"b.entity": 1}},
+    {"key": {"zone": 1}},
+    {"key": {"fluxes.kind": 1}}
+  ],
+  "quantities": [
+    {"key": {"entity": 1}},
+    {"key": {"domain": 1, "name": 1}, "unique": true}
+  ],
+  "events": [
+    {"key": {"quantity": 1}}
+  ],
+  "links": [
+    {"key": {"cause": 1, "timescale": 1}},
+    {"key": {"effect": 1}},
+    {"key": {"via": 1}},
+    {"key": {"status": 1}}
+  ],
+  "loops": [
+    {"key": {"links": 1}},
+    {"key": {"kind": 1}}
+  ],
+  "lore": [
+    {"key": {"verdict": 1}},
+    {"key": {"links": 1}},
+    {"key": {"statement": "text", "origin": "text", "today": "text"}, "name": "search"}
+  ],
+  "scales": [
+    {"key": {"position": 1}, "unique": true}
+  ],
+  "units": [
+    {"key": {"symbol": 1}},
+    {"key": {"kind": 1}},
+    {"key": {"siUnit": 1}},
+    {"key": {"entities": 1}},
+    {"key": {"name": "text", "aliases": "text"}, "name": "search"}
+  ],
+  "spectrum_bands": [
+    {"key": {"spectrum": 1, "frequencyHz.min": 1}},
+    {"key": {"parent": 1}}
+  ],
+  "observers": [
+    {"key": {"type": 1}},
+    {"key": {"role": 1}}
+  ],
+  "observations": [
+    {"key": {"quantity": 1, "observedAt": -1}},
+    {"key": {"observer": 1, "observedAt": -1}},
+    {"key": {"location": "2dsphere"}},
+    {"key": {"quantity": 1, "yearsBP": 1}},
+    {"key": {"status": 1}},
+    {"key": {"expiresAt": 1}, "partialFilterExpression": {"expiresAt": {"$exists": true}}, "name": "archive_due"}
+  ],
+  "cold_storage": [
+    {"key": {"sourceCollection": 1, "archivedAt": 1}},
+    {"key": {"doc.quantity": 1, "doc.observedAt": 1}}
+  ],
+  "provenance": [
+    {"key": {"collection": 1, "docId": 1, "at": -1}},
+    {"key": {"at": -1}},
+    {"key": {"batch": 1}},
+    {"key": {"actor.name": 1, "at": -1}}
+  ]
+}

@@ -4,7 +4,10 @@
   "required": [
     "_id",
     "name",
-    "type"
+    "type",
+    "active",
+    "createdAt",
+    "updatedAt"
   ],
   "properties": {
     "_id": {
@@ -29,6 +32,21 @@
     },
     "notes": {
       "type": "string"
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "activeFrom": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "activeUntil": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
     }
   },
   "additionalProperties": false

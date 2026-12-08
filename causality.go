@@ -135,26 +135,29 @@ type Loop struct {
 	Note  string   `json:"note,omitempty"`
 }
 
-// Verdict is how a historical claim stands today.
+// Verdict is how a piece of lore stands today.
 type Verdict string
 
 const (
-	Holds      Verdict = "holds"
-	Refined    Verdict = "refined"
-	Overturned Verdict = "overturned"
-	Debated    Verdict = "debated"
-	Untested   Verdict = "untested"
+	Holds     Verdict = "holds"
+	Refined   Verdict = "refined"
+	Disproven Verdict = "overturned"
+	Debated   Verdict = "debated"
+	Untested  Verdict = "untested"
 )
 
-// Claim is a cause-and-effect belief from history, traced to today.
-type Claim struct {
-	ID        string   `json:"id"`
-	Statement string   `json:"statement"`
-	Origin    string   `json:"origin"`    // who, where and when
-	Perceived string   `json:"perceived"` // how people came to notice it
-	Verdict   Verdict  `json:"verdict"`
-	Today     string   `json:"today"`
-	Links     []string `json:"links,omitempty"` // modern links that carry the idea
+// Lore is a cause-and-effect belief from history (a saying, tradition or
+// early scientific idea), traced to how it holds today.
+type Lore struct {
+	ID        string `json:"id"`
+	Statement string `json:"statement"`
+	Origin    string `json:"origin"` // who, where and when
+	// OriginYear places the belief on a timeline; negative is BC, 0 is unknown.
+	OriginYear int      `json:"originYear,omitempty"`
+	Perceived  string   `json:"perceived"` // how people came to notice it
+	Verdict    Verdict  `json:"verdict"`
+	Today      string   `json:"today"`
+	Links      []string `json:"links,omitempty"` // modern links that carry the idea
 }
 
 // Causality is the Cause and effect entity's data.
@@ -162,7 +165,30 @@ type Causality struct {
 	Events []Event `json:"events"`
 	Links  []Link  `json:"links"`
 	Loops  []Loop  `json:"loops"`
-	Claims []Claim `json:"claims"`
+	Lore   []Lore  `json:"lore"`
+	// Units gives each quantity (by QuantityKey) its standard unit ID.
+	Units map[string]string `json:"units"`
+}
+
+// Refs lists every quantity used by events and links, without repeats, in
+// first-use order.
+func (c *Causality) Refs() []Ref {
+	seen := map[Ref]bool{}
+	var out []Ref
+	add := func(r Ref) {
+		if !seen[r] {
+			seen[r] = true
+			out = append(out, r)
+		}
+	}
+	for _, e := range c.Events {
+		add(e.Starts)
+	}
+	for _, l := range c.Links {
+		add(l.Cause)
+		add(l.Effect)
+	}
+	return out
 }
 
 func (c *Causality) link(id string) (Link, bool) {
@@ -257,10 +283,23 @@ func (m *Model) validateCausality() error {
 			}
 		}
 	}
-	for _, cl := range c.Claims {
+	units := map[string]bool{}
+	for _, u := range DefaultUnits() {
+		units[u.ID] = true
+	}
+	for _, r := range c.Refs() {
+		u, ok := c.Units[QuantityKey(r)]
+		if !ok {
+			return fmt.Errorf("quantity %q has no unit", QuantityKey(r))
+		}
+		if !units[u] {
+			return fmt.Errorf("quantity %q: unknown unit %q", QuantityKey(r), u)
+		}
+	}
+	for _, cl := range c.Lore {
 		for _, id := range cl.Links {
 			if _, ok := c.link(id); !ok {
-				return fmt.Errorf("claim %q: unknown link %q", cl.ID, id)
+				return fmt.Errorf("lore %q: unknown link %q", cl.ID, id)
 			}
 		}
 	}

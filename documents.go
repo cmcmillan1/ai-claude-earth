@@ -1,11 +1,20 @@
 package erd
 
 import (
-	"bufio"
 	"encoding/json"
-	"os"
-	"path/filepath"
 )
+
+// DomainKey is the stored ID of an entity's domain, e.g. "oceans.seafloor".
+func DomainKey(entity, domain string) string {
+	if domain == "" {
+		return ""
+	}
+	return entity + "." + domain
+}
+
+// QuantityKey is the stored ID of a quantity, e.g.
+// "oceans.physical-properties.surface-salinity".
+func QuantityKey(r Ref) string { return DomainKey(r.Entity, r.Domain) + "." + Slug(r.Quantity) }
 
 // Document shapes for JSON export. Every document carries a string _id so
 // the files load into MongoDB (mongoimport), and into other document or
@@ -64,6 +73,7 @@ type QuantityDoc struct {
 	Entity string `json:"entity"`
 	Domain string `json:"domain"`
 	Name   string `json:"name"`
+	Unit   string `json:"unit"`
 }
 
 // EventDoc starts a cause-and-effect trace.
@@ -100,15 +110,16 @@ type LoopDoc struct {
 	Note  string   `json:"note,omitempty"`
 }
 
-// ClaimDoc is a historical claim and how it holds today.
-type ClaimDoc struct {
-	ID        string   `json:"_id"`
-	Statement string   `json:"statement"`
-	Origin    string   `json:"origin"`
-	Perceived string   `json:"perceived,omitempty"`
-	Verdict   Verdict  `json:"verdict"`
-	Today     string   `json:"today"`
-	Links     []string `json:"links"`
+// LoreDoc is a historical belief and how it holds today.
+type LoreDoc struct {
+	ID         string   `json:"_id"`
+	Statement  string   `json:"statement"`
+	Origin     string   `json:"origin"`
+	OriginYear int      `json:"originYear,omitempty"`
+	Perceived  string   `json:"perceived,omitempty"`
+	Verdict    Verdict  `json:"verdict"`
+	Today      string   `json:"today"`
+	Links      []string `json:"links"`
 }
 
 // ScaleDoc is one of the grand observer's levels.
@@ -125,14 +136,20 @@ type Collection struct {
 	Docs []any
 }
 
-// CollectionNames lists every collection in export order. observers and
-// observations start empty; they are where real measurements will go.
-var CollectionNames = []string{
-	"entities", "boundaries", "quantities", "events", "links", "loops", "claims", "scales",
-	"observers", "observations",
+// ModelCollections are generated from the Go model and docs/domain-map.md.
+var ModelCollections = []string{
+	"entities", "boundaries", "quantities", "events", "links", "loops", "lore", "scales",
+	"units", "spectrum_bands",
 }
 
+// DataCollections hold real data. Exports carry them over untouched.
+var DataCollections = []string{"observers", "observations", "cold_storage"}
+
+// CollectionNames lists every collection, ending with provenance.
+var CollectionNames = append(append(append([]string{}, ModelCollections...), DataCollections...), "provenance")
+
 // Collections turns the model into JSON documents, one collection per kind.
+// Timestamps, versions and provenance are added by ExportJSON.
 func (m *Model) Collections() []Collection {
 	var entities []any
 	for ei, e := range m.Catalog.Entities {
@@ -172,11 +189,11 @@ func (m *Model) Collections() []Collection {
 		k := QuantityKey(r)
 		if !seen[k] {
 			seen[k] = true
-			quantities = append(quantities, QuantityDoc{ID: k, Entity: r.Entity, Domain: DomainKey(r.Entity, r.Domain), Name: r.Quantity})
+			quantities = append(quantities, QuantityDoc{ID: k, Entity: r.Entity, Domain: DomainKey(r.Entity, r.Domain), Name: r.Quantity, Unit: c.Units[k]})
 		}
 		return k
 	}
-	var events, links, loops, claims []any
+	var events, links, loops, lore []any
 	for _, e := range c.Events {
 		events = append(events, EventDoc{ID: e.ID, Name: e.Name, Quantity: q(e.Starts), Change: e.Change})
 	}
@@ -190,8 +207,8 @@ func (m *Model) Collections() []Collection {
 	for _, lp := range c.Loops {
 		loops = append(loops, LoopDoc{ID: lp.ID, Name: lp.Name, Kind: c.Kind(lp), Links: lp.Links, Note: lp.Note})
 	}
-	for _, cl := range c.Claims {
-		claims = append(claims, ClaimDoc{ID: cl.ID, Statement: cl.Statement, Origin: cl.Origin, Perceived: cl.Perceived,
+	for _, cl := range c.Lore {
+		lore = append(lore, LoreDoc{ID: cl.ID, Statement: cl.Statement, Origin: cl.Origin, OriginYear: cl.OriginYear, Perceived: cl.Perceived,
 			Verdict: cl.Verdict, Today: cl.Today, Links: orEmpty(cl.Links)})
 	}
 
@@ -208,48 +225,23 @@ func (m *Model) Collections() []Collection {
 		scales = append(scales, doc)
 	}
 
+	var units, bands []any
+	for _, u := range DefaultUnits() {
+		units = append(units, u)
+	}
+	for _, b := range DefaultSpectrum() {
+		bands = append(bands, b)
+	}
+
 	docs := map[string][]any{
 		"entities": entities, "boundaries": boundaries, "quantities": quantities, "events": events,
-		"links": links, "loops": loops, "claims": claims, "scales": scales,
+		"links": links, "loops": loops, "lore": lore, "scales": scales, "units": units, "spectrum_bands": bands,
 	}
-	out := make([]Collection, 0, len(CollectionNames))
-	for _, n := range CollectionNames {
+	out := make([]Collection, 0, len(ModelCollections))
+	for _, n := range ModelCollections {
 		out = append(out, Collection{Name: n, Docs: docs[n]})
 	}
 	return out
-}
-
-// ExportJSON writes one <collection>.jsonl file per collection into dir, one
-// document per line (JSON Lines). mongoimport reads these directly:
-//
-//	mongoimport --db erd --collection links --file links.jsonl
-func (m *Model) ExportJSON(dir string) error {
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	for _, c := range m.Collections() {
-		f, err := os.Create(filepath.Join(dir, c.Name+".jsonl"))
-		if err != nil {
-			return err
-		}
-		w := bufio.NewWriter(f)
-		enc := json.NewEncoder(w)
-		enc.SetEscapeHTML(false)
-		for _, d := range c.Docs {
-			if err := enc.Encode(d); err != nil {
-				f.Close()
-				return err
-			}
-		}
-		if err := w.Flush(); err != nil {
-			f.Close()
-			return err
-		}
-		if err := f.Close(); err != nil {
-			return err
-		}
-	}
-	return nil
 }
 
 func uniqueID(used map[string]bool, id string) string {

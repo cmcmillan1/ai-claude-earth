@@ -1,0 +1,108 @@
+{
+  "title": "provenance",
+  "type": "object",
+  "required": [
+    "_id",
+    "at",
+    "collection",
+    "docId",
+    "op",
+    "actor",
+    "source",
+    "changes"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "at": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "collection": {
+      "type": "string"
+    },
+    "docId": {
+      "type": "string"
+    },
+    "op": {
+      "type": "string",
+      "enum": [
+        "insert",
+        "update",
+        "delete",
+        "archive",
+        "restore"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "type",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "person",
+            "agent",
+            "job",
+            "import"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "before",
+          "after"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "version": {
+      "type": "number"
+    },
+    "batch": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

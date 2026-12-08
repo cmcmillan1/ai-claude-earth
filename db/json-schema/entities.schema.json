@@ -5,7 +5,10 @@
     "_id",
     "name",
     "position",
-    "domains"
+    "domains",
+    "createdAt",
+    "updatedAt",
+    "version"
   ],
   "properties": {
     "_id": {
@@ -46,7 +49,8 @@
             "enum": [
               "established",
               "speculative",
-              "theoretical"
+              "theoretical",
+              "overturned"
             ]
           },
           "subDomains": {
@@ -70,7 +74,8 @@
                   "enum": [
                     "established",
                     "speculative",
-                    "theoretical"
+                    "theoretical",
+                    "overturned"
                   ]
                 },
                 "items": {
@@ -94,7 +99,8 @@
                         "enum": [
                           "established",
                           "speculative",
-                          "theoretical"
+                          "theoretical",
+                          "overturned"
                         ]
                       }
                     },
@@ -108,6 +114,15 @@
         },
         "additionalProperties": false
       }
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
     }
   },
   "additionalProperties": false

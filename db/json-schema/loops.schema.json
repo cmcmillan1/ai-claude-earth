@@ -5,7 +5,10 @@
     "_id",
     "name",
     "kind",
-    "links"
+    "links",
+    "createdAt",
+    "updatedAt",
+    "version"
   ],
   "properties": {
     "_id": {
@@ -29,6 +32,15 @@
     },
     "note": {
       "type": "string"
+    },
+    "createdAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "updatedAt": {
+      "description": "date: Extended JSON {\"$date\": \"ISO 8601\"} in files, a BSON date in the database"
+    },
+    "version": {
+      "type": "number"
     }
   },
   "additionalProperties": false
